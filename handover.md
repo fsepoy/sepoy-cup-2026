@@ -4,12 +4,20 @@ This document captures the current state of the project for continuity between s
 
 ## Current Tournament State
 
-- **Stage:** Knockout stage — group stage is complete
-- **Group A:** Belgium (1st), Croatia (2nd), Germany (eliminated)
-- **Group B:** Argentina (1st), France (2nd), England (eliminated)
-- **Semi-Finals:** SF1 = Belgium vs France · SF2 = Argentina vs Croatia (upcoming — no scores yet)
-- **3rd Place / Final:** TBD (pending SF results)
-- **Champion:** TBD
+### Summer 2026 (complete)
+
+- **Champion:** Belgium · 2nd Croatia · 3rd France · 4th Argentina
+- **Group A:** Croatia 3-3 Belgium · Croatia 2-1 Germany · Belgium 3-1 Germany
+- **Group B:** England 1-3 France · England 2-2 Argentina · France 1-4 Argentina
+- **Semi-Finals:** Belgium 2-0 France · Argentina 1-3 Croatia
+- **3rd Place:** France 4-0 Argentina
+- **Final:** Belgium 5-0 Croatia
+- **Data:** `2026/fc24/summer-2026-data.json`
+
+### Winter 2026 (not started)
+
+- **Data:** `2026/fc24/winter-2026-data.json` — blank scores, summer teams and groups as placeholders
+- **To confirm:** teams, groups, game
 
 ## What's Built (all phases complete)
 
@@ -46,10 +54,9 @@ This document captures the current state of the project for continuity between s
 
 ## Next Steps (ordered)
 
-1. **Enter SF scores** — navigate to `https://fsepoy.github.io/sepoy-cup-2026/admin.html`, enter PAT, save SF1 and SF2 scores. The 3rd place and Final teams will auto-populate.
-2. **Enter 3PL and FIN scores** — same flow once SF results are in.
-3. **Trophy image** (optional) — crop Legacy Cup (#04) from `Sepoy_Cup_2026_Tournament_Pack/sepoy_cup_2026_tropy_choices.png`.
-4. **Custom domain** (optional) — configure a CNAME in GitHub Pages settings.
+1. **Confirm winter teams, groups and game**, then update `winter-2026-data.json`.
+2. **Switch the app to the winter file** — `DATA_PATH` in `src/lib/data.js` and `src/lib/github.js`, then push to deploy. Until then the live site and admin panel still use `2026/fc24/data.json`.
+3. **Update edition labels** — hero, champion, certificate ("EDITION I") and page titles.
 
 ## Environment Notes
 
