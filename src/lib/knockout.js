@@ -56,6 +56,17 @@ export function getLoser(fixture) {
 }
 
 /**
+ * Return the champion's teamId: the recorded value if set, otherwise the
+ * winner of a played Final. Null while the tournament is still running.
+ */
+export function getChampion(data) {
+  if (data.champion) return data.champion
+  if (!isTournamentComplete(data.fixtures)) return null
+  const winner = getWinner(resolveBracket(data).final)
+  return winner === 'TBD' ? null : winner
+}
+
+/**
  * Build the current state of the knockout bracket from data.
  * Returns an object with resolved team IDs (or 'TBD') for each slot.
  */

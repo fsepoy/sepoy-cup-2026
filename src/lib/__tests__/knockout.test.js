@@ -5,8 +5,7 @@ import {
   seedKnockout,
   getWinner,
   getLoser,
-  resolveBracket,
-} from '../knockout.js'
+  resolveBracket, getChampion} from '../knockout.js'
 
 function makeData(groupFixtures = [], knockoutOverrides = {}) {
   const base = {
@@ -143,5 +142,26 @@ describe('resolveBracket', () => {
     expect(bracket.third.away).toBe('england')   // loser of SF2
     expect(bracket.final.home).toBe('croatia')   // winner of SF1
     expect(bracket.final.away).toBe('germany')   // winner of SF2
+  })
+})
+
+describe('getChampion', () => {
+  const data = (homeScore, awayScore) => ({
+    champion: null,
+    groups: { A: [], B: [] },
+    fixtures: [
+      { id: 'GA1', stage: 'group', group: 'A', homeScore: null, awayScore: null },
+      { id: 'SF1', stage: 'semi', home: 'spain', away: 'brazil', homeScore: 2, awayScore: 0 },
+      { id: 'SF2', stage: 'semi', home: 'france', away: 'croatia', homeScore: 0, awayScore: 1 },
+      { id: 'FIN', stage: 'final', home: 'TBD', away: 'TBD', homeScore, awayScore },
+    ],
+  })
+
+  it('is null until the Final is played', () => {
+    expect(getChampion(data(null, null))).toBeNull()
+  })
+
+  it('is the winner of the Final', () => {
+    expect(getChampion(data(1, 3))).toBe('croatia')
   })
 })

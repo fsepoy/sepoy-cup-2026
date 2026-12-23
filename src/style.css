@@ -1,9 +1,8 @@
 /* ─── Flag icon sizing ────────────────────────────────────────────────── */
 .fi {
   display: inline-block;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  object-fit: cover;
+  flex-shrink: 0;
   border-radius: 2px;
 }
 .fi--sm  { width: 20px; height: 15px; }

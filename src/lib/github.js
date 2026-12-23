@@ -1,6 +1,6 @@
 const OWNER = 'fsepoy'
 const DATA_REPO = 'sepoy-cup-data'
-const DATA_PATH = '2026/fc24/data.json'
+const DATA_PATH = '2026/fc26/winter-2026-data.json'
 const API_BASE  = 'https://api.github.com'
 
 /**

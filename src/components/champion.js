@@ -1,23 +1,25 @@
 import { gsap } from 'gsap'
 import { renderCertificate } from './certificate.js'
-import { flagIcon } from '../lib/utils.js'
+import { flagIcon, escapeHtml } from '../lib/utils.js'
+import { getChampion } from '../lib/knockout.js'
 
 export function renderChampion(el, data) {
-  if (!data.champion) return
+  const champion = getChampion(data)
+  if (!champion) return
 
-  const team = data.teams[data.champion]
+  const team = data.teams[champion]
   el.removeAttribute('hidden')
   el.className = 'section section--dark'
   el.style.textAlign = 'center'
 
   el.innerHTML = `
     <div class="container">
-      <div class="champion-flag" style="margin-bottom:16px;">${flagIcon(data.champion, team?.flag, 'xl')}</div>
+      <div class="champion-flag" style="margin-bottom:16px;">${flagIcon(champion, team?.flag, 'xl')}</div>
       <div class="display" style="font-family:var(--font-display);font-size:clamp(40px,8vw,72px);color:var(--color-gold-bright);letter-spacing:3px;text-transform:uppercase;line-height:1;">
-        ${team?.name ?? data.champion}
+        ${escapeHtml(team?.name ?? champion)}
       </div>
       <div style="font-size:14px;letter-spacing:4px;color:var(--color-gold);text-transform:uppercase;margin-top:12px;">
-        Sepoy Cup 2026 Champion
+        Sepoy Cup ${escapeHtml(data.meta.year)} Champion
       </div>
       <div style="margin-top:32px;">
         <button id="cert-download-btn" style="background:var(--color-gold-bright);color:var(--color-navy-dark);border:none;padding:14px 28px;border-radius:4px;font-weight:700;font-size:13px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;">

@@ -14,10 +14,12 @@ This document captures the current state of the project for continuity between s
 - **Final:** Belgium 5-0 Croatia
 - **Data:** `2026/fc24/summer-2026-data.json`
 
-### Winter 2026 (not started)
+### Winter 2026 (current, not started)
 
-- **Data:** `2026/fc24/winter-2026-data.json` — blank scores, summer teams and groups as placeholders
-- **To confirm:** teams, groups, game
+- **Data:** `2026/fc26/winter-2026-data.json` — live site and admin panel use this file
+- **Game:** FC26 · same format as summer
+- **Group A:** England, Spain, Germany
+- **Group B:** France, Brazil, Croatia
 
 ## What's Built (all phases complete)
 
@@ -54,9 +56,8 @@ This document captures the current state of the project for continuity between s
 
 ## Next Steps (ordered)
 
-1. **Confirm winter teams, groups and game**, then update `winter-2026-data.json`.
-2. **Switch the app to the winter file** — `DATA_PATH` in `src/lib/data.js` and `src/lib/github.js`, then push to deploy. Until then the live site and admin panel still use `2026/fc24/data.json`.
-3. **Update edition labels** — hero, champion, certificate ("EDITION I") and page titles.
+1. **Enter winter scores** in the admin panel as matches are played.
+2. **Knockout draws** — a level score currently counts as a home win; enter the score after extra time, and penalties can't be recorded yet.
 
 ## Environment Notes
 
@@ -64,7 +65,7 @@ This document captures the current state of the project for continuity between s
 - GitHub account: `fsepoy` (authenticated via gh CLI, keyring)
 - Public site URL: `https://fsepoy.github.io/sepoy-cup-2026/`
 - Admin URL: `https://fsepoy.github.io/sepoy-cup-2026/admin.html`
-- Data URL: `https://raw.githubusercontent.com/fsepoy/sepoy-cup-data/main/2026/fc24/data.json`
+- Data URL: `https://raw.githubusercontent.com/fsepoy/sepoy-cup-data/main/2026/fc26/winter-2026-data.json`
 - Data repo: `https://github.com/fsepoy/sepoy-cup-data`
 - GitHub PAT: **Not stored anywhere in this project.** User enters at runtime in admin panel.
 - Node.js: v24.11.1 | gh CLI: v2.89.0 | Vite: 6.4.3 | GSAP: 3.12.7

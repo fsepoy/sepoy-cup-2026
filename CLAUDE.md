@@ -17,6 +17,7 @@ Family FC24 tournament webapp — all features shipped. Read `handover.md` for c
 | Knockout / bracket seeding | `src/lib/knockout.js` |
 | GitHub Contents API wrapper | `src/lib/github.js` |
 | XSS guard + flag icon util | `src/lib/utils.js` |
+| Flags, trophies and other assets | `public/assets/` (by type), registered in `src/lib/assets.js` |
 
 ## Key Conventions
 
