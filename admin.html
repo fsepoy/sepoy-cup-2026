@@ -3,16 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sepoy Cup 2026 — Admin</title>
+    <title>Sepoy Cup — Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Roboto+Mono:wght@600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/sepoy-cup-2026/assets/admin-CJkIQczy.js"></script>
-    <link rel="modulepreload" crossorigin href="/sepoy-cup-2026/assets/theme-toggle-BZN1J0Q5.js">
-    <link rel="stylesheet" crossorigin href="/sepoy-cup-2026/assets/theme-toggle-03-Tmlbg.css">
+    <script>
+      // Set the theme before the first paint (same rule as src/lib/theme.js)
+      document.documentElement.dataset.theme =
+        localStorage.getItem('sc2026_theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+    <script type="module" crossorigin src="/sepoy-cup-2026/assets/admin-DT2YY6jB.js"></script>
+    <link rel="modulepreload" crossorigin href="/sepoy-cup-2026/assets/theme-toggle-DnLshnmf.js">
+    <link rel="stylesheet" crossorigin href="/sepoy-cup-2026/assets/theme-toggle-K6nQPMIA.css">
   </head>
   <body>
     <header id="admin-header"></header>
