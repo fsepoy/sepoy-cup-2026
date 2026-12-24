@@ -34,7 +34,7 @@ function makeData(groupFixtures = [], knockoutOverrides = {}) {
 const played = [
   { homeScore: 2, awayScore: 0 },
   { homeScore: 1, awayScore: 1 },
-  { homeScore: 0, awayScore: 2 },
+  { homeScore: 0, awayScore: 1 },
   { homeScore: 3, awayScore: 1 },
   { homeScore: 2, awayScore: 0 },
   { homeScore: 1, awayScore: 2 },
@@ -62,7 +62,7 @@ describe('isTournamentComplete', () => {
 describe('seedKnockout', () => {
   it('seeds SF1 as 1st Group A vs 2nd Group B', () => {
     const data = makeData(played)
-    // Group A: GA1 croatia 2-0 belgium, GA2 croatia 1-1 germany, GA3 belgium 0-2 germany
+    // Group A: GA1 croatia 2-0 belgium, GA2 croatia 1-1 germany, GA3 belgium 0-1 germany
     // CRO: 4pts, GER: 4pts (GD: CRO +2, GER +1) → CRO 1st, GER 2nd
     // Group B: GB1 england 3-1 france, GB2 england 2-0 argentina, GB3 france 1-2 argentina
     // ENG: 6pts 1st, ARG: 3pts 2nd, FRA: 0pts 3rd
@@ -87,9 +87,16 @@ describe('getWinner / getLoser', () => {
     expect(getLoser(fx)).toBe('croatia')
   })
 
-  it('returns home team on draw (home wins on penalties / ET)', () => {
+  it('has no winner for a level score without penalties', () => {
     const fx = { home: 'croatia', away: 'england', homeScore: 1, awayScore: 1 }
-    expect(getWinner(fx)).toBe('croatia')
+    expect(getWinner(fx)).toBeNull()
+    expect(getLoser(fx)).toBeNull()
+  })
+
+  it('decides a level score on penalties', () => {
+    const fx = { home: 'croatia', away: 'england', homeScore: 1, awayScore: 1, homePens: 3, awayPens: 4 }
+    expect(getWinner(fx)).toBe('england')
+    expect(getLoser(fx)).toBe('croatia')
   })
 
   it('returns null when score is missing', () => {
@@ -123,7 +130,7 @@ describe('resolveBracket', () => {
       fixtures: [
         { id: 'GA1', stage: 'group', group: 'A', home: 'croatia',   away: 'belgium',   homeScore: 2, awayScore: 0 },
         { id: 'GA2', stage: 'group', group: 'A', home: 'croatia',   away: 'germany',   homeScore: 1, awayScore: 1 },
-        { id: 'GA3', stage: 'group', group: 'A', home: 'belgium',   away: 'germany',   homeScore: 0, awayScore: 2 },
+        { id: 'GA3', stage: 'group', group: 'A', home: 'belgium',   away: 'germany',   homeScore: 0, awayScore: 1 },
         { id: 'GB1', stage: 'group', group: 'B', home: 'england',   away: 'france',    homeScore: 3, awayScore: 1 },
         { id: 'GB2', stage: 'group', group: 'B', home: 'england',   away: 'argentina', homeScore: 2, awayScore: 0 },
         { id: 'GB3', stage: 'group', group: 'B', home: 'france',    away: 'argentina', homeScore: 1, awayScore: 2 },

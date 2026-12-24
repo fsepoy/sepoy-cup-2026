@@ -28,7 +28,7 @@ export function renderPatSection(el) {
 
     const statusText = document.createElement('span')
     statusText.style.cssText = 'font-size:13px;color:var(--color-text-muted);'
-    statusText.textContent = pat ? 'Connected — PAT stored in browser' : 'Not connected — enter a GitHub PAT with repo scope'
+    statusText.textContent = pat ? 'Connected — PAT stored in browser' : 'Not connected — enter a fine-grained token with Contents read and write on sepoy-cup-data'
 
     const statusRow = document.createElement('div')
     statusRow.style.cssText = 'display:flex;align-items:center;margin-bottom:14px;'
@@ -41,7 +41,7 @@ export function renderPatSection(el) {
     const input = document.createElement('input')
     input.type = 'password'
     input.className = 'input'
-    input.placeholder = 'ghp_xxxxxxxxxxxxxxxxxxxx'
+    input.placeholder = 'github_pat_…'
     input.value = pat
     input.autocomplete = 'off'
     input.style.cssText =

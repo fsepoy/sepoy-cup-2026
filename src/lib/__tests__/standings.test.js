@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { calculateStandings } from '../standings.js'
+import { calculateStandings, resolveGroup } from '../standings.js'
 
 const teams = ['croatia', 'belgium', 'germany']
 
@@ -50,20 +50,6 @@ describe('calculateStandings', () => {
     expect(rows[2].teamId).toBe('belgium')
   })
 
-  it('sorts by goals scored as second tiebreaker when pts and GD are equal', () => {
-    const fixtures = [
-      fixture('GA1', 'croatia', 'belgium', 3, 1),  // CRO 3pts GD+2 GF3
-      fixture('GA2', 'germany', 'belgium', 2, 0),  // GER 3pts GD+2 GF2
-      fixture('GA3', 'croatia', 'germany', 0, 0),  // draw
-    ]
-    // CRO: 1W 1D 0L = 4pts GD+2 GF3
-    // GER: 1W 1D 0L = 4pts GD+2 GF2
-    // BEL: 0W 0D 2L = 0pts
-    const rows = calculateStandings(teams, fixtures, 'A')
-    expect(rows[0].teamId).toBe('croatia')
-    expect(rows[1].teamId).toBe('germany')
-  })
-
   it('ignores fixtures from other groups and stages', () => {
     const fixtures = [
       { id: 'GB1', stage: 'group', group: 'B', home: 'england', away: 'france', homeScore: 2, awayScore: 1 },
@@ -71,5 +57,57 @@ describe('calculateStandings', () => {
     ]
     const rows = calculateStandings(teams, fixtures, 'A')
     expect(rows.every(r => r.Pts === 0)).toBe(true)
+  })
+})
+
+describe('resolveGroup tie-breaks', () => {
+  // Croatia and Germany finish level on points and goal difference; Croatia scored more.
+  const twoWay = [
+    fixture('GA1', 'croatia', 'belgium', 3, 1),
+    fixture('GA2', 'germany', 'belgium', 2, 0),
+    fixture('GA3', 'croatia', 'germany', 0, 0),
+  ]
+  const allDrawn = [
+    fixture('GA1', 'croatia', 'belgium', 1, 1),
+    fixture('GA2', 'croatia', 'germany', 1, 1),
+    fixture('GA3', 'belgium', 'germany', 1, 1),
+  ]
+  const tb = (home, away, homeScore, awayScore, extra = {}) =>
+    ({ stage: 'tiebreak', group: 'A', home, away, homeScore, awayScore, ...extra })
+  const resolve = (fixtures, shootouts) => resolveGroup({ groups: { A: teams }, fixtures, shootouts }, 'A')
+  const order = result => result.rows.map(r => r.teamId)
+
+  it('requires a tie-break match even when goals scored differ', () => {
+    const result = resolve(twoWay)
+    expect(result.decided).toBe(false)
+    expect(result.tiebreaks).toHaveLength(1)
+  })
+
+  it('puts the tie-break winner first, including on penalties', () => {
+    const result = resolve([...twoWay, tb('croatia', 'germany', 1, 1, { homePens: 2, awayPens: 4 })])
+    expect(result.decided).toBe(true)
+    expect(order(result)).toEqual(['germany', 'croatia', 'belgium'])
+  })
+
+  it('does not ask for a tie-break before the group is finished', () => {
+    expect(resolve([twoWay[0]]).tiebreaks).toHaveLength(0)
+  })
+
+  it('runs a three-match mini tournament for a three-way tie', () => {
+    expect(resolve(allDrawn).tiebreaks).toHaveLength(3)
+    const result = resolve([...allDrawn,
+      tb('croatia', 'belgium', 0, 1), tb('croatia', 'germany', 0, 2), tb('belgium', 'germany', 0, 1)])
+    expect(result.decided).toBe(true)
+    expect(order(result)).toEqual(['germany', 'belgium', 'croatia'])
+  })
+
+  it('needs a shootout order when the mini tournament is also level', () => {
+    const drawn = [...allDrawn,
+      tb('croatia', 'belgium', 0, 0), tb('croatia', 'germany', 0, 0), tb('belgium', 'germany', 0, 0)]
+    expect(resolve(drawn).decided).toBe(false)
+    expect(resolve(drawn).shootout).toHaveLength(3)
+    const result = resolve(drawn, { A: ['belgium', 'germany', 'croatia'] })
+    expect(result.decided).toBe(true)
+    expect(order(result)).toEqual(['belgium', 'germany', 'croatia'])
   })
 })

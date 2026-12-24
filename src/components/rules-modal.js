@@ -134,7 +134,7 @@ function buildModalHTML() {
             <tr><td>TM2</td><td>A vs B</td></tr>
             <tr><td>TM3</td><td>A vs C</td></tr>
           </table>
-          <p class="rules-note" style="margin-top:8px;">Draw = 1 point. Still level after mini-tournament → <strong>Sudden-Death Penalty Shootout</strong>.</p>
+          <p class="rules-note" style="margin-top:8px;">Draw = 1 point. Ranked by points, goal difference, then goals scored. Still level → <strong>Sudden-Death Penalty Shootout</strong>.</p>
         </section>
 
       </div>
@@ -158,7 +158,7 @@ function buildModalHTML() {
           <span style="font-size:20px;">⚽</span>
           <div>
             <p><em>"Play with passion, Compete with respect, Enjoy the beautiful game."</em></p>
-            <p style="margin-top:4px;opacity:0.7;font-size:12px;">This is legacy in the making. — Sepoy Cup 2026</p>
+            <p style="margin-top:4px;opacity:0.7;font-size:12px;">This is legacy in the making. — Sepoy Cup</p>
           </div>
         </div>
       </section>

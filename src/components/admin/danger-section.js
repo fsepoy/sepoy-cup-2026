@@ -40,7 +40,8 @@ async function clearAllScores() {
   const reset = {
     ...content,
     champion: null,
-    fixtures: content.fixtures.map(fx => ({
+    shootouts: {},
+    fixtures: content.fixtures.filter(fx => fx.stage !== 'tiebreak').map(({ homePens, awayPens, ...fx }) => ({
       ...fx,
       homeScore: null,
       awayScore: null,

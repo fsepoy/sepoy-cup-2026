@@ -7,7 +7,7 @@ export function renderAdminHeader(el) {
 
   const title = document.createElement('h1')
   title.style.cssText = 'font-family:var(--font-display);font-size:32px;letter-spacing:2px;color:var(--color-gold-bright);text-transform:uppercase;'
-  title.textContent = 'Sepoy Cup 2026 — Admin'
+  title.textContent = 'Sepoy Cup — Admin'
 
   const sub = document.createElement('p')
   sub.style.cssText = 'color:var(--color-text-muted);font-size:13px;margin-top:6px;'

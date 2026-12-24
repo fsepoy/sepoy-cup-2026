@@ -5,6 +5,7 @@ import { renderScoresSection } from './components/admin/scores-section.js'
 import { renderDangerSection } from './components/admin/danger-section.js'
 import { showToast } from './components/admin/toast.js'
 import { mountThemeToggle } from './components/theme-toggle.js'
+import { fetchEditions, currentEdition } from './lib/editions.js'
 
 mountThemeToggle()
 
@@ -21,6 +22,14 @@ async function init() {
   if (!ok) {
     showToast(`Failed to load data: ${error}`, 'error')
     return
+  }
+
+  const index = await fetchEditions()
+  if (index.ok) {
+    const note = document.createElement('p')
+    note.style.cssText = 'color:var(--color-gold);font-size:13px;margin-top:8px;'
+    note.textContent = `Editing: ${currentEdition(index.data).label}`
+    document.querySelector('#admin-header h1').after(note)
   }
 
   renderScoresSection(document.getElementById('scores-section'), data)

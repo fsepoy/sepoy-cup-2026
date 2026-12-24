@@ -1,10 +1,14 @@
 import { gsap } from 'gsap'
 import { resolveBracket } from '../lib/knockout.js'
+import { resolveGroup } from '../lib/standings.js'
+import { winnerSide } from '../lib/result.js'
 import { escapeHtml, flagIcon } from '../lib/utils.js'
 
 const STAGE_SECTIONS = [
   { stage: 'group', group: 'A', label: 'Group A' },
   { stage: 'group', group: 'B', label: 'Group B' },
+  { stage: 'tiebreak', group: 'A', label: 'Group A Tie-Break' },
+  { stage: 'tiebreak', group: 'B', label: 'Group B Tie-Break' },
   { stage: 'semi',  label: 'Semi-Finals' },
   { stage: 'third', label: '3rd Place Match' },
   { stage: 'final', label: 'Final' },
@@ -26,16 +30,18 @@ export function renderFixtures(el, data) {
   `
 
   for (const section of STAGE_SECTIONS) {
-    const fxs = data.fixtures.filter(fx =>
-      fx.stage === section.stage && (section.group ? fx.group === section.group : true)
-    )
+    const fxs = section.stage === 'tiebreak'
+      ? resolveGroup(data, section.group).tiebreaks
+      : data.fixtures.filter(fx =>
+          fx.stage === section.stage && (section.group ? fx.group === section.group : true)
+        )
     if (!fxs.length) continue
 
     html += `<div class="fixtures-group" style="margin-bottom:32px;">`
     html += `<div style="font-family:var(--font-display);font-size:18px;letter-spacing:1.5px;color:var(--color-gold-dark);text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid rgba(26,46,90,0.2);margin-bottom:12px;">${section.label}</div>`
     for (const fx of fxs) {
       const r = resolvedKO[fx.id]
-      const displayFx = r ? { ...fx, home: r.home, away: r.away, homeScore: r.homeScore, awayScore: r.awayScore } : fx
+      const displayFx = r ? { ...fx, home: r.home, away: r.away, homeScore: r.homeScore, awayScore: r.awayScore, homePens: r.homePens, awayPens: r.awayPens } : fx
       html += buildMatchCard(displayFx, data)
     }
     html += `</div>`
@@ -57,12 +63,9 @@ export function renderFixtures(el, data) {
   el.querySelectorAll('.fixtures-group').forEach(g => observer.observe(g))
 }
 
-function resultColor(myScore, oppScore, played) {
-  if (!played) return 'var(--color-text-light)'
-  const m = Number(myScore), o = Number(oppScore)
-  if (m > o) return 'var(--color-win)'
-  if (m < o) return '#ff6b6b'
-  return 'var(--color-text-light)'
+function resultColor(side, winner) {
+  if (!winner) return 'var(--color-text-light)'
+  return side === winner ? 'var(--color-win)' : '#ff6b6b'
 }
 
 function buildMatchCard(fx, data) {
@@ -71,16 +74,19 @@ function buildMatchCard(fx, data) {
   const homeTeam = data.teams[fx.home] ?? { name: 'TBD', flag: '—', short: 'TBD' }
   const awayTeam = data.teams[fx.away] ?? { name: 'TBD', flag: '—', short: 'TBD' }
 
-  const homeColor = resultColor(fx.homeScore, fx.awayScore, played)
-  const awayColor = resultColor(fx.awayScore, fx.homeScore, played)
+  const winner    = winnerSide(fx)
+  const homeColor = resultColor('home', winner)
+  const awayColor = resultColor('away', winner)
+  const onPens    = winner && Number(fx.homeScore) === Number(fx.awayScore)
+  const pens      = side => onPens ? `<small style="font-size:12px;opacity:0.8;"> (${Number(fx[`${side}Pens`])} pens)</small>` : ''
 
   const homeFlag = isTbd ? '' : flagIcon(fx.home, homeTeam.flag)
   const awayFlag = isTbd ? '' : flagIcon(fx.away, awayTeam.flag)
 
   const homeScore = played
-    ? `<span class="match-card__score" style="color:${homeColor};">${Number(fx.homeScore)}</span>` : ''
+    ? `<span class="match-card__score" style="color:${homeColor};">${Number(fx.homeScore)}${pens('home')}</span>` : ''
   const awayScore = played
-    ? `<span class="match-card__score" style="color:${awayColor};">${Number(fx.awayScore)}</span>` : ''
+    ? `<span class="match-card__score" style="color:${awayColor};">${Number(fx.awayScore)}${pens('away')}</span>` : ''
 
   const vsDivider = !played
     ? `<div style="text-align:center;color:var(--color-text-muted);font-size:11px;font-weight:700;letter-spacing:3px;padding:0 18px 2px;opacity:0.6;">VS</div>`

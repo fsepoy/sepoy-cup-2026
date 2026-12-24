@@ -646,7 +646,9 @@ input, select, textarea { font-family: inherit; }
 .team-cell {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 8px;
+  text-align: left;
 }
 
 .team-flag { font-size: 18px; line-height: 1; }
@@ -935,6 +937,48 @@ input, select, textarea { font-family: inherit; }
 
 .champion__flag { font-size: 80px; margin-bottom: 16px; }
 
+/* ─── Hall of Champions ──────────────────────────────────────────────── */
+.hall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hall__card {
+  width: 240px;
+  padding: 20px 16px;
+  border: 2px solid var(--color-gold-dark);
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text-light);
+}
+
+.hall__card:hover,
+.hall__card--viewing { border-color: var(--color-gold-bright); }
+
+.hall__flag { font-size: 48px; margin: 12px 0 8px; }
+
+.hall__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+}
+
+.past-banner {
+  padding: 12px 56px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--color-gold-bright);
+  color: #0d1b35;
+}
+
+.past-banner a { color: inherit; }
+
 /* ─── Certificate (off-screen render target) ─────────────────────────── */
 .certificate-render {
   position: absolute;
@@ -983,6 +1027,21 @@ input, select, textarea { font-family: inherit; }
   font-size: 14px;
   gap: 12px;
 }
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--color-navy-dark);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  transition: opacity 0.3s;
+}
+.splash--done { opacity: 0; pointer-events: none; }
 
 .spinner {
   width: 20px; height: 20px;

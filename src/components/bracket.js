@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { resolveBracket } from '../lib/knockout.js'
+import { winnerSide } from '../lib/result.js'
 import { escapeHtml, flagIcon } from '../lib/utils.js'
 
 export function renderBracket(el, data) {
@@ -51,19 +52,21 @@ function buildMatchBlock(label, match, data) {
   const homeTbd  = match.home === 'TBD'
   const awayTbd  = match.away === 'TBD'
 
-  const homeWin = played && Number(match.homeScore) >= Number(match.awayScore)
-  const awayWin = played && !homeWin
+  const winner  = winnerSide(match)
+  const homeWin = winner === 'home'
+  const awayWin = winner === 'away'
+  const onPens  = winner && Number(match.homeScore) === Number(match.awayScore)
 
   return `
     <div class="bracket-match" style="background:var(--color-navy-dark);border:2px solid var(--color-gold-dark);border-radius:8px;overflow:hidden;max-width:420px;">
-      ${buildSlot(match.home, homeTeam, homeTbd, match.homeScore, homeWin, played)}
+      ${buildSlot(match.home, homeTeam, homeTbd, match.homeScore, homeWin, played, onPens ? match.homePens : null)}
       <div style="height:1px;background:var(--color-gold-dark);opacity:0.4;"></div>
-      ${buildSlot(match.away, awayTeam, awayTbd, match.awayScore, awayWin, played)}
+      ${buildSlot(match.away, awayTeam, awayTbd, match.awayScore, awayWin, played, onPens ? match.awayPens : null)}
     </div>
   `
 }
 
-function buildSlot(teamId, team, isTbd, score, isWinner, played) {
+function buildSlot(teamId, team, isTbd, score, isWinner, played, pens) {
   const bg      = isWinner ? 'var(--color-navy)' : 'transparent'
   const color   = isTbd ? 'var(--color-text-muted)' : isWinner ? 'var(--color-gold-bright)' : 'var(--color-text-light)'
   const border  = isWinner ? 'border-left:3px solid var(--color-gold-bright);' : 'border-left:3px solid transparent;'
@@ -73,7 +76,7 @@ function buildSlot(teamId, team, isTbd, score, isWinner, played) {
     <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:${bg};${border}${shadow}transition:all 0.2s;">
       <span>${isTbd ? '<span style="color:var(--color-text-muted)">—</span>' : flagIcon(teamId, team?.flag)}</span>
       <span style="font-weight:600;color:${color};flex:1;">${isTbd ? 'TBD' : escapeHtml(team?.name ?? '?')}</span>
-      ${played ? `<span style="font-family:var(--font-display);font-size:24px;color:${isWinner ? 'var(--color-gold-bright)' : 'var(--color-text-muted)'};">${Number(score)}</span>` : ''}
+      ${played ? `<span style="font-family:var(--font-display);font-size:24px;color:${isWinner ? 'var(--color-gold-bright)' : 'var(--color-text-muted)'};">${Number(score)}${pens != null ? `<small style="font-size:12px;"> (${Number(pens)} pens)</small>` : ''}</span>` : ''}
     </div>
   `
 }

@@ -1,4 +1,5 @@
-import { calculateStandings } from './standings.js'
+import { resolveGroup } from './standings.js'
+import { winnerSide } from './result.js'
 
 /**
  * Returns true when all group-stage fixtures have scores.
@@ -10,11 +11,19 @@ export function isGroupStageComplete(fixtures) {
 }
 
 /**
+ * True when every group is played and any ties have been broken, so the
+ * semi-finals can be seeded.
+ */
+export function isGroupStageDecided(data) {
+  return Object.keys(data.groups).every(group => resolveGroup(data, group).decided)
+}
+
+/**
  * Returns true when the whole tournament is complete.
  */
 export function isTournamentComplete(fixtures) {
   const fin = fixtures.find(fx => fx.id === 'FIN')
-  return fin?.homeScore !== null && fin?.awayScore !== null
+  return fin != null && winnerSide(fin) !== null
 }
 
 /**
@@ -26,8 +35,8 @@ export function isTournamentComplete(fixtures) {
  * @returns {{ sf1: {home, away}, sf2: {home, away} }}
  */
 export function seedKnockout(data) {
-  const standingsA = calculateStandings(data.groups.A, data.fixtures, 'A')
-  const standingsB = calculateStandings(data.groups.B, data.fixtures, 'B')
+  const standingsA = resolveGroup(data, 'A').rows
+  const standingsB = resolveGroup(data, 'B').rows
 
   return {
     sf1: { home: standingsA[0].teamId, away: standingsB[1].teamId },
@@ -39,20 +48,16 @@ export function seedKnockout(data) {
  * Given a played fixture, return the winner's teamId.
  */
 export function getWinner(fixture) {
-  if (fixture.homeScore === null || fixture.awayScore === null) return null
-  return Number(fixture.homeScore) >= Number(fixture.awayScore)
-    ? fixture.home
-    : fixture.away
+  const side = winnerSide(fixture)
+  return side ? fixture[side] : null
 }
 
 /**
  * Given a played fixture, return the loser's teamId.
  */
 export function getLoser(fixture) {
-  if (fixture.homeScore === null || fixture.awayScore === null) return null
-  return Number(fixture.homeScore) < Number(fixture.awayScore)
-    ? fixture.home
-    : fixture.away
+  const side = winnerSide(fixture)
+  return side ? fixture[side === 'home' ? 'away' : 'home'] : null
 }
 
 /**
@@ -78,8 +83,7 @@ export function resolveBracket(data) {
   const tpl    = fixtures.find(fx => fx.id === '3PL')
   const fin    = fixtures.find(fx => fx.id === 'FIN')
 
-  const groupDone = isGroupStageComplete(fixtures)
-  const seedings  = groupDone ? seedKnockout(data) : null
+  const seedings = isGroupStageDecided(data) ? seedKnockout(data) : null
 
   // Build resolved SF objects using seeded team IDs so getWinner/getLoser
   // can return actual teams (not 'TBD') when computing 3PL/FIN.
@@ -88,12 +92,16 @@ export function resolveBracket(data) {
     away:      seedings?.sf1.away ?? sf1raw.away,
     homeScore: sf1raw.homeScore,
     awayScore: sf1raw.awayScore,
+    homePens:  sf1raw.homePens ?? null,
+    awayPens:  sf1raw.awayPens ?? null,
   }
   const sf2 = sf2raw && {
     home:      seedings?.sf2.home ?? sf2raw.home,
     away:      seedings?.sf2.away ?? sf2raw.away,
     homeScore: sf2raw.homeScore,
     awayScore: sf2raw.awayScore,
+    homePens:  sf2raw.homePens ?? null,
+    awayPens:  sf2raw.awayPens ?? null,
   }
 
   return {
@@ -104,12 +112,16 @@ export function resolveBracket(data) {
       away:      sf2 ? (getLoser(sf2)  ?? 'TBD') : 'TBD',
       homeScore: tpl?.homeScore ?? null,
       awayScore: tpl?.awayScore ?? null,
+      homePens:  tpl?.homePens ?? null,
+      awayPens:  tpl?.awayPens ?? null,
     },
     final: {
       home:      sf1 ? (getWinner(sf1) ?? 'TBD') : 'TBD',
       away:      sf2 ? (getWinner(sf2) ?? 'TBD') : 'TBD',
       homeScore: fin?.homeScore ?? null,
       awayScore: fin?.awayScore ?? null,
+      homePens:  fin?.homePens ?? null,
+      awayPens:  fin?.awayPens ?? null,
     },
   }
 }

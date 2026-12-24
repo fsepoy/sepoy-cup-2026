@@ -1,17 +1,18 @@
-const OWNER = 'fsepoy'
-const DATA_REPO = 'sepoy-cup-data'
-const DATA_PATH = '2026/fc26/winter-2026-data.json'
-
-export const DATA_URL =
-  `https://raw.githubusercontent.com/${OWNER}/${DATA_REPO}/main/${DATA_PATH}`
+import { RAW_BASE, fetchEditions, currentEdition } from './editions.js'
 
 /**
- * Fetch tournament data from the public GitHub data repo.
+ * Fetch one edition's data from the public GitHub data repo. With no path,
+ * the current edition is fetched.
  * Returns { ok: true, data } or { ok: false, error }.
  */
-export async function fetchTournamentData() {
+export async function fetchTournamentData(path) {
   try {
-    const res = await fetch(`${DATA_URL}?t=${Date.now()}`)
+    if (!path) {
+      const index = await fetchEditions()
+      if (!index.ok) throw new Error(index.error)
+      path = currentEdition(index.data).path
+    }
+    const res = await fetch(`${RAW_BASE}${path}?t=${Date.now()}`)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const json = await res.json()
     const validation = validateData(json)

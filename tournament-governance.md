@@ -1,18 +1,18 @@
 # Sepoy Cup — Tournament Governance
 
-Rules and procedures for the Sepoy Cup. First edition: 2026 · FC24 · Family Cup.
+The rules for every edition of the Sepoy Cup. Teams, game and results belong in the edition records (`docs/editions/` and `docs/archive/`).
 
-## Tournament Format
+## Format
 
 - **6 nations** drawn into **2 groups of 3**
-- **Group Stage:** Round-robin within each group (3 matches per group, 6 total)
-- **Knockout Stage:** Top 2 from each group advance to semi-finals
-- **Semi-Final 1:** 1st Group A vs 2nd Group B
-- **Semi-Final 2:** 1st Group B vs 2nd Group A
-- **3rd Place Match:** SF1 loser vs SF2 loser
-- **Final:** SF1 winner vs SF2 winner
+- **Group stage:** each nation plays the others in its group once (6 matches in total)
+- **Knockout stage:** the top 2 of each group reach the semi-finals
+  - Semi-final 1: Group A winner vs Group B runner-up
+  - Semi-final 2: Group B winner vs Group A runner-up
+  - 3rd place match: the two semi-final losers
+  - Final: the two semi-final winners
 
-## Points System (Group Stage)
+## Points (group stage only)
 
 | Result | Points |
 |---|---|
@@ -20,59 +20,52 @@ Rules and procedures for the Sepoy Cup. First edition: 2026 · FC24 · Family Cu
 | Draw | 1 |
 | Loss | 0 |
 
-Points are **only awarded in the group stage**. Knockout matches always produce a winner.
-
-## Group Ranking Order
+## Group ranking
 
 1. Points
-2. Goal Difference (GD)
-3. Goals Scored (GF)
-4. Tie-Break Match (if teams are equal after Points and GD)
+2. Goal difference (goals scored minus goals conceded)
+3. Tie-break
 
-## Tie-Breaker Rules
+Goals scored does **not** separate teams in the group table.
 
-### Two-Team Tie
+### Two teams level
 
-If two teams finish level after the group stage:
+A single **tie-break match** is played:
 
-1. **Tie-Break Match** — a full match played between the tied teams
-2. If still level after normal time → **Tie-Break Mini Tournament** format:
+1. Full match
+2. Extra time, if level
+3. Penalty shootout, if still level
 
-| Match | Format |
-|---|---|
-| TB1 | Full Match |
-| TB2 | Full Match |
-| TB3 (if needed) | Half Match |
+The winner finishes above the other team.
 
-**Ranking in Mini Tournament:**
+### Three teams level
+
+A **tie-break mini tournament** is played: each team plays the other two once (win 3, draw 1). It is ranked by:
+
 1. Points
-2. Goal Difference (GD)
-3. Goals Scored
-4. **Sudden-Death Penalty Shootout**
+2. Goal difference
+3. Goals scored
 
-### Three-Team Tie
+Teams still level after that play a **sudden-death penalty shootout**.
 
-If all three teams in a group are tied on the same record:
+Tie-break results do not change the group table's points or goals.
 
-1. Points within the three-way mini-league
-2. Goal Difference (GD)
-3. Goals Scored
-4. Sudden-Death Penalty Shootout
+## Knockout matches
 
-## Knockout Match Rules
+A match level after normal time goes to extra time, then a penalty shootout. The winner advances.
 
-- **Normal time result** stands after full time (no draws — use extra time/penalties if needed)
-- **Extra Time:** Played if tied after normal time
-- **Penalty Shootout:** If still level after extra time
-- **Winner advances**, loser is eliminated (or takes 3rd place berth)
+## Match rules
+
+- Each match is 10 minutes (two 5-minute halves)
+- Unlimited substitutions
+- No red-card suspensions
+
+## Champion
+
+The winner of the Final is crowned Sepoy Cup champion for that edition and receives the certificate.
 
 ## Spirit of the Sepoy Cup
 
 > "Play with passion. Compete with respect. Enjoy the beautiful game."
-> This is more than a tournament — "This is legacy in the making."
-
-## Edition History
-
-| Edition | Year | Game | Winner |
-|---|---|---|---|
-| 1 | 2026 | FC24 | TBD |
+>
+> Settle disputes using the written rules. This is more than a tournament: this is legacy in the making.

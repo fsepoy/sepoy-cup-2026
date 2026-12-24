@@ -1,18 +1,39 @@
 <div align="center">
 
-<img src="public/assets/trophy-cup.png" alt="The Sepoy Cup" width="120" />
+<img src="public/assets/trophies/trophy-cup.png" alt="The Sepoy Cup" width="120" />
 
-# 🏆 Sepoy Cup 2026
+# 🏆 Sepoy Cup
 
-**The family FC24 gaming tournament — coinciding with the FIFA World Cup 2026**
+**The family football gaming tournament**
 
 [![Live Site](https://img.shields.io/badge/🌐_Live_Site-fsepoy.github.io-1a2e5a?style=for-the-badge&labelColor=0d1b35&color=d4a574)](https://fsepoy.github.io/sepoy-cup-2026)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/fsepoy/sepoy-cup-2026/deploy.yml?style=for-the-badge&label=Deploy&labelColor=0d1b35&color=3a8a5a)](https://github.com/fsepoy/sepoy-cup-2026/actions)
 [![Tests](https://img.shields.io/badge/Tests-Vitest-1a2e5a?style=for-the-badge&labelColor=0d1b35&color=d4a574)](https://vitest.dev)
 
-*Edition I · FC24 · Family Cup*
+*Now playing: **Edition II** · Winter 2026*
 
 </div>
+
+---
+
+## 👋 Welcome
+
+The Sepoy Cup is our family's football video game tournament. Six nations are drawn into two groups, the top two of each group reach the semi-finals, and the winner of the Final takes the Legacy Cup.
+
+This repository holds the tournament website: live group tables and fixtures, the knockout bracket, the champion's certificate, and a private admin page for entering scores. It is reused for every edition.
+
+---
+
+## 📜 History
+
+The first Sepoy Cup was played in the summer of 2026, alongside the FIFA World Cup. It introduced the format, the rules and the Legacy Cup, and Belgium became its first champion. [Read about the edition that started it all](docs/archive/2026-summer/README.md).
+
+Every new tournament is a new edition, numbered in order.
+
+| Edition | When | Champion |
+|---|---|---|
+| [I](docs/archive/2026-summer/README.md) | Summer 2026 | 🇧🇪 Belgium |
+| [II](docs/editions/2026-winter.md) | Winter 2026 | *to be played* |
 
 ---
 
@@ -20,11 +41,12 @@
 
 | Feature | Description |
 |---|---|
-| 🏟️ **Group Standings** | Auto-calculated tables for Groups A & B — Pts → GD → GF → alphabetical |
-| ⚽ **Fixtures & Results** | All matches displayed with live scores as they're entered |
+| 🏟️ **Group Standings** | Auto-calculated tables for Groups A & B — points, goal difference, then tie-break matches |
+| ⚽ **Fixtures & Results** | All matches, including tie-breaks and penalty scores, shown as they're entered |
 | 🗂️ **Knockout Bracket** | Auto-seeded semi-finals from group standings, with animated reveal |
 | 🥇 **Champion Section** | Confetti celebration + champion banner when the tournament ends |
 | 📜 **Certificate Generator** | Download a printable PNG champion's certificate |
+| 🏛️ **Hall of Champions** | Every edition and its winner, with past editions open to view |
 | 🔐 **Admin Panel** | Secure score entry via GitHub PAT — no backend needed |
 | 🌙 **Light / Dark Theme** | Matches the tournament pack in light; elegant dark inversion with a click |
 | 📱 **Fully Responsive** | Works on desktop, tablet, and mobile |
@@ -32,41 +54,37 @@
 
 ---
 
-## 📸 Screenshots
+## 🏟️ Tournament
 
-<div align="center">
-
-### 🌟 Light Theme
-
-![Public Site — Light](docs/screenshots/full-page-light.png)
-
-### 🌙 Dark Theme
-
-![Public Site — Dark](docs/screenshots/full-page-dark.png)
-
-### 🔐 Admin Panel
-
-| Light | Dark |
-|---|---|
-| ![Admin Light](docs/screenshots/full-page-light-admin.png) | ![Admin Dark](docs/screenshots/full-page-dark-admin.png) |
-
-</div>
+6 nations in 2 groups of 3 → 2 semi-finals → 3rd place play-off → Final. The full rules are in [tournament-governance.md](tournament-governance.md).
 
 ---
 
-## 🏟️ Tournament
+## 📚 Documents, archive and tournament pack
 
-**Groups:**
-
-| Group A 🔵 | Group B 🔴 |
+| What | Where |
 |---|---|
-| 🇭🇷 Croatia | 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England |
-| 🇧🇪 Belgium | 🇫🇷 France |
-| 🇩🇪 Germany | 🇦🇷 Argentina |
+| Rules for every edition | [tournament-governance.md](tournament-governance.md) |
+| Current edition: teams and results | [docs/editions/](docs/editions/2026-winter.md) |
+| Past editions: results, players, screenshots | [docs/archive/](docs/archive/README.md) |
+| Printable tournament pack: certificate, bracket, sheet, rules, trophy artwork | [assets/tournament-pack/](assets/README.md) |
+| Design and branding | [branding.md](branding.md) |
 
-**Format:** 6 group fixtures → 2 semi-finals → 3rd place play-off → Final
+**Certificates** come in two forms:
+- **From the site:** once the Final is played, the champion section offers a certificate download with the champion, edition and year filled in.
+- **From the pack:** a printable [certificate design](assets/tournament-pack/2026/sepoy-cup-2026-certificate.png). The year is part of the artwork, so each new year needs a new pack.
 
-**Trophy:** 🏆 The Legacy Cup — Edition 04
+**Archiving:** when an edition ends, its record moves from `docs/editions/` to `docs/archive/<year>-<season>/`, and its final data file is kept unchanged in the data repo.
+
+---
+
+## 🔁 Starting a new edition
+
+1. Add a data file to [`sepoy-cup-data`](https://github.com/fsepoy/sepoy-cup-data) at `<year>/<game>/<season>-<year>-data.json`, with the new teams and fixtures, the `year`, the `game`, and `edition` set to the previous number plus one.
+2. Add an entry for it in `editions.json` in the same repo and set `current` to its number. No code change is needed.
+3. Add any new flags to `public/assets/flags/` and register them in `src/lib/assets.js`.
+4. Archive the finished edition ([how](docs/archive/README.md)) and add `docs/editions/<year>-<season>.md`.
+5. For a new year, add a new pack under [`assets/tournament-pack/`](assets/README.md).
 
 ---
 
@@ -76,7 +94,7 @@
 ┌─────────────────────────────────────┐     ┌──────────────────────────────────┐
 │   fsepoy/sepoy-cup-2026             │     │   fsepoy/sepoy-cup-data          │
 │   (this repo)                       │     │                                  │
-│                                     │     │   2026/fc24/data.json            │
+│                                     │     │   <year>/<game>/*.json           │
 │   Vite app  ──────────── reads ──────────▶│   (teams, fixtures, scores)      │
 │                                     │     │                                  │
 │   Admin panel ──── writes via ──────────▶│   GitHub Contents API            │
@@ -91,7 +109,7 @@
 
 **Key decisions:**
 - 🚫 No backend, no database, no server costs
-- 📦 Data versioned in git (`2026/fc24/` → extensible for future years)
+- 📦 Data versioned in git, one file per edition
 - 🔑 PAT stored in `localStorage` only — never in source code
 - 🛡️ All JSON data sanitised with `escapeHtml()` before rendering
 
@@ -105,7 +123,7 @@
 | 🎬 Animations | [GSAP 3](https://gsap.com) — scroll triggers, trophy float, confetti |
 | 🖼️ Certificate | [html2canvas](https://html2canvas.hertzen.com) — PNG export |
 | 🎨 Styling | Custom CSS with design tokens (`--color-navy`, `--color-gold`, …) |
-| 🧪 Testing | [Vitest](https://vitest.dev) — 20 unit tests |
+| 🧪 Testing | [Vitest](https://vitest.dev) — 28 unit tests |
 | 🌐 Hosting | GitHub Pages (`gh-pages` branch) |
 | 📡 Data API | GitHub Contents API (read raw · write via PAT) |
 
@@ -165,8 +183,11 @@ sepoy-cup-2026/
 ├── 📄 index.html              Public tournament site
 ├── 📄 admin.html              Admin score entry (not linked publicly)
 ├── 📄 vite.config.js
-├── 📁 public/assets/
-│   └── 🏆 trophy-legacy.png  The Legacy Cup image
+├── 📁 public/assets/          Served by the site
+│   ├── 📁 flags/
+│   └── 📁 trophies/
+├── 📁 assets/                 Print and design originals
+├── 📁 docs/                   Edition records, archive, screenshots
 ├── 📁 src/
 │   ├── 📄 main.js             Public site entry point
 │   ├── 📄 admin.js            Admin entry point
@@ -178,13 +199,17 @@ sepoy-cup-2026/
 │   │   ├── bracket.js         Knockout bracket (SVG)
 │   │   ├── champion.js        Champion reveal + confetti
 │   │   ├── certificate.js     PNG certificate generator
+│   │   ├── hall.js            Hall of Champions
 │   │   ├── theme-toggle.js    🌙/☀️ floating toggle button
 │   │   └── admin/             Admin panel components
 │   └── 📁 lib/
 │       ├── data.js            Fetch + validate tournament JSON
+│       ├── editions.js        Edition list (editions.json)
 │       ├── standings.js       Group table calculation (pure)
 │       ├── knockout.js        Bracket seeding + resolution
 │       ├── github.js          GitHub Contents API wrapper
+│       ├── result.js          Who won a match (goals, then penalties)
+│       ├── assets.js          Asset registry
 │       ├── theme.js           Theme init / toggle / storage
 │       └── utils.js           escapeHtml() XSS guard
 ├── 📁 .github/workflows/
@@ -199,7 +224,7 @@ sepoy-cup-2026/
 
 ## 🎨 Design System
 
-The app uses the official **Sepoy Cup 2026** tournament pack aesthetic:
+The app uses the **Sepoy Cup** tournament pack aesthetic (see [branding.md](branding.md)):
 
 ```css
 --color-navy:        #1a2e5a   /* Primary navy */
@@ -220,12 +245,23 @@ Match data lives in a separate public repo: [`fsepoy/sepoy-cup-data`](https://gi
 
 ```
 sepoy-cup-data/
-└── 2026/
-    └── fc24/
-        └── data.json    ← teams, groups, fixtures, scores, champion
+├── editions.json                       ← list of editions, and which is current
+└── <year>/
+    └── <game>/
+        └── <season>-<year>-data.json   ← one per edition: teams, fixtures, scores
 ```
 
-This structure is intentionally extensible — `2027/`, `2027/fifa/`, etc. can be added without changing the app logic.
+```json
+{
+  "current": 2,
+  "editions": [
+    { "edition": 1, "label": "Summer 2026", "champion": "Belgium", "path": "2026/fc24/summer-2026-data.json" },
+    { "edition": 2, "label": "Winter 2026", "champion": null, "path": "2026/fc26/winter-2026-data.json" }
+  ]
+}
+```
+
+The admin panel writes only to the current edition's file. A `champion` of `null` is worked out from that edition's scores. Until `editions.json` exists, the app uses the same list built into `src/lib/editions.js`.
 
 ---
 
@@ -235,10 +271,11 @@ This structure is intentionally extensible — `2027/`, `2027/fifa/`, etc. can b
 npm run test
 ```
 
-20 unit tests covering:
-- ✅ Standings calculation (W/D/L, GD, GF tiebreakers)
+31 unit tests covering:
+- ✅ Standings calculation and tie-break rules
 - ✅ Knockout seeding from group standings
 - ✅ Data validation
+- ✅ Edition list validation
 - ✅ Bracket resolution from fixture data
 
 ---
@@ -266,9 +303,31 @@ Live at: **https://fsepoy.github.io/sepoy-cup-2026**
 
 ---
 
+## 📸 Screenshots
+
 <div align="center">
 
-Made with ⚽ + ❤️ for the family · Sepoy Cup 2026 · Edition I
+### 🌟 Light Theme
+
+![Public Site — Light](docs/screenshots/full-page-light.png)
+
+### 🌙 Dark Theme
+
+![Public Site — Dark](docs/screenshots/full-page-dark.png)
+
+### 🔐 Admin Panel
+
+| Light | Dark |
+|---|---|
+| ![Admin Light](docs/screenshots/full-page-light-admin.png) | ![Admin Dark](docs/screenshots/full-page-dark-admin.png) |
+
+</div>
+
+---
+
+<div align="center">
+
+Made with ⚽ + ❤️ for the family · Sepoy Cup
 
 *May the best team win* 🏆
 

@@ -3,13 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sepoy Cup 2026 — Admin</title>
+    <title>Sepoy Cup — Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Roboto+Mono:wght@600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Set the theme before the first paint (same rule as src/lib/theme.js)
+      document.documentElement.dataset.theme =
+        localStorage.getItem('sc2026_theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>

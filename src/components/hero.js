@@ -1,12 +1,13 @@
 import { gsap } from 'gsap'
 import { TROPHIES } from '../lib/assets.js'
 import { escapeHtml } from '../lib/utils.js'
-import { isTournamentComplete, isGroupStageComplete } from '../lib/knockout.js'
+import { isTournamentComplete, isGroupStageComplete, isGroupStageDecided } from '../lib/knockout.js'
 
 export function renderHero(el, data) {
   const complete   = isTournamentComplete(data.fixtures)
-  const knockouts  = !complete && isGroupStageComplete(data.fixtures)
-  const stageLabel = complete ? 'Complete' : knockouts ? 'Knockout Stage' : 'Group Stage'
+  const knockouts  = !complete && isGroupStageDecided(data)
+  const tiebreak   = !complete && !knockouts && isGroupStageComplete(data.fixtures)
+  const stageLabel = complete ? 'Complete' : knockouts ? 'Knockout Stage' : tiebreak ? 'Tie-Break' : 'Group Stage'
   const stageColor = complete ? 'var(--color-gold-bright)' : 'var(--color-success)'
 
   el.innerHTML = `

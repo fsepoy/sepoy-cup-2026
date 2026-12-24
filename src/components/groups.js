@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'
-import { calculateStandings } from '../lib/standings.js'
+import { resolveGroup } from '../lib/standings.js'
 import { escapeHtml, flagIcon } from '../lib/utils.js'
 
 export function renderGroups(el, data) {
@@ -30,24 +30,17 @@ export function renderGroups(el, data) {
   el.querySelectorAll('.card').forEach(card => observer.observe(card))
 }
 
-function isGroupComplete(fixtures, group) {
-  return fixtures
-    .filter(fx => fx.stage === 'group' && fx.group === group)
-    .every(fx => fx.homeScore !== null && fx.awayScore !== null)
-}
-
 function buildGroupCard(group, data) {
-  const teamIds      = data.groups[group]
-  const rows         = calculateStandings(teamIds, data.fixtures, group)
+  const { rows, complete, decided } = resolveGroup(data, group)
   const played       = data.fixtures.some(fx => fx.stage === 'group' && fx.group === group && fx.homeScore !== null)
-  const groupComplete = isGroupComplete(data.fixtures, group)
 
   return `
     <div class="card" style="background:var(--color-navy-mid);border:2px solid var(--color-gold);border-radius:8px;overflow:hidden;">
       <div class="card__header" style="background:var(--color-navy);padding:12px 16px;border-bottom:2px solid var(--color-gold);">
         <span style="font-family:var(--font-display);font-size:18px;letter-spacing:2px;color:var(--color-gold-bright);text-transform:uppercase;">Group ${escapeHtml(group)}</span>
         ${!played ? `<span style="font-size:11px;color:var(--color-text-muted);margin-left:10px;">No matches played yet</span>` : ''}
-        ${groupComplete ? `<span style="font-size:11px;font-weight:700;letter-spacing:1px;color:var(--color-win);margin-left:10px;text-transform:uppercase;">Group Complete</span>` : ''}
+        ${complete && !decided ? `<span style="font-size:11px;font-weight:700;letter-spacing:1px;color:var(--color-gold-bright);margin-left:10px;text-transform:uppercase;">Tie-Break Required</span>` : ''}
+        ${decided ? `<span style="font-size:11px;font-weight:700;letter-spacing:1px;color:var(--color-win);margin-left:10px;text-transform:uppercase;">Group Complete</span>` : ''}
       </div>
       <div style="overflow-x:auto;"><table class="group-table" style="width:100%;border-collapse:collapse;font-size:15px;min-width:320px;">
         <thead>
@@ -59,14 +52,14 @@ function buildGroupCard(group, data) {
           </tr>
         </thead>
         <tbody>
-          ${rows.map((row, i) => buildStandingRow(row, i, data.teams[row.teamId], groupComplete)).join('')}
+          ${rows.map((row, i) => buildStandingRow(row, i, data.teams[row.teamId], { played, decided })).join('')}
         </tbody>
       </table></div>
     </div>
   `
 }
 
-function buildStandingRow(row, index, team, groupComplete) {
+function buildStandingRow(row, index, team, { played, decided }) {
   const hasWon  = row.W > 0
   const hasLost = row.L > 0 && row.W === 0
   const hasDraw = row.D > 0 && row.W === 0 && row.L === 0
@@ -85,13 +78,14 @@ function buildStandingRow(row, index, team, groupComplete) {
   // Row background tint for losers
   const rowBg = hasLost ? 'rgba(180,30,30,0.15)' : 'transparent'
 
-  const qualifiedBadge = (index < 2 && groupComplete)
+  const qualifiedBadge = (index < 2 && decided)
     ? `<span style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--color-win);margin-left:6px;vertical-align:middle;">Q</span>`
     : ''
 
-  const advBadge = index < 2
-    ? `<span style="display:inline-block;width:4px;height:14px;background:${hasWon ? 'var(--color-win)' : 'var(--color-gold-bright)'};border-radius:2px;margin-right:6px;vertical-align:middle;"></span>`
-    : `<span style="display:inline-block;width:4px;height:14px;margin-right:6px;"></span>`
+  // Accent bar marks the two qualifying places, once the group has a result
+  const advBadge = index < 2 && played
+    ? `<span style="display:inline-block;width:4px;height:14px;background:${hasWon ? 'var(--color-win)' : 'var(--color-gold-bright)'};border-radius:2px;flex-shrink:0;"></span>`
+    : `<span style="display:inline-block;width:4px;height:14px;flex-shrink:0;"></span>`
 
   const cells = [row.P, row.W, row.D, row.L, row.GF, row.GA, row.GD, row.Pts]
     .map(v => `<td style="padding:10px 6px;text-align:center;color:${statColor};font-weight:${hasWon ? '700' : '400'};border-bottom:1px solid rgba(212,165,116,0.08);">${v}</td>`)
@@ -104,9 +98,11 @@ function buildStandingRow(row, index, team, groupComplete) {
         onmouseout="this.style.background='${rowBg}'">
       <td style="padding:10px 10px;color:var(--color-text-muted);font-size:11px;width:20px;border-bottom:1px solid rgba(212,165,116,0.08);">${index + 1}</td>
       <td style="padding:10px 10px;border-bottom:1px solid rgba(212,165,116,0.08);">
-        ${advBadge}
-        <span style="margin-right:8px;">${flagIcon(row.teamId, team?.flag)}</span>
-        <span style="font-family:var(--font-sans);font-size:15px;font-weight:${hasWon ? '700' : '600'};color:${nameColor};">${escapeHtml(team?.name ?? row.teamId)}</span>${qualifiedBadge}
+        <div class="team-cell">
+          ${advBadge}
+          ${flagIcon(row.teamId, team?.flag)}
+          <span style="font-family:var(--font-sans);font-size:15px;font-weight:${hasWon ? '700' : '600'};color:${nameColor};">${escapeHtml(team?.name ?? row.teamId)}</span>${qualifiedBadge}
+        </div>
       </td>
       ${cells}
     </tr>

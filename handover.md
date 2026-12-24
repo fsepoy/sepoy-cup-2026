@@ -4,15 +4,8 @@ This document captures the current state of the project for continuity between s
 
 ## Current Tournament State
 
-### Summer 2026 (complete)
-
-- **Champion:** Belgium · 2nd Croatia · 3rd France · 4th Argentina
-- **Group A:** Croatia 3-3 Belgium · Croatia 2-1 Germany · Belgium 3-1 Germany
-- **Group B:** England 1-3 France · England 2-2 Argentina · France 1-4 Argentina
-- **Semi-Finals:** Belgium 2-0 France · Argentina 1-3 Croatia
-- **3rd Place:** France 4-0 Argentina
-- **Final:** Belgium 5-0 Croatia
-- **Data:** `2026/fc24/summer-2026-data.json`
+- **Past editions:** see `docs/archive/README.md`; on the site, Hall of Champions (`?edition=N`)
+- **Edition list:** `editions.json` in the data repo (a fallback copy is in `src/lib/editions.js`)
 
 ### Winter 2026 (current, not started)
 
@@ -49,15 +42,15 @@ This document captures the current state of the project for continuity between s
 
 ## Known Issues / Accepted Risks
 
-- **Trophy image:** The hero shows `trophy-legacy.png` which is a card-format image. If you want just the trophy sculpture, crop from `Sepoy_Cup_2026_Tournament_Pack/sepoy_cup_2026_tropy_choices.png`.
+- **Trophy image:** the hero uses `public/assets/trophies/trophy-cup.png`; originals are in `assets/tournament-pack/2026/`.
 - **Flag emojis in preview:** Some Chromium builds render flags as 2-letter ISO codes. On real browsers on Windows/Mac they display correctly.
 - **innerHTML + JSON data:** Protected by `escapeHtml()` in all public components. Accepted risk: data source is organizer-controlled.
 - **PAT localStorage:** Stored under key `sc2026_pat`. Accepted for single-admin private use.
 
 ## Next Steps (ordered)
 
-1. **Enter winter scores** in the admin panel as matches are played.
-2. **Knockout draws** — a level score currently counts as a home win; enter the score after extra time, and penalties can't be recorded yet.
+1. **Enter winter scores** in the admin panel as matches are played. Tie-break matches and penalty inputs appear when needed.
+2. **Record results** in `docs/editions/2026-winter.md`.
 
 ## Environment Notes
 
@@ -67,5 +60,5 @@ This document captures the current state of the project for continuity between s
 - Admin URL: `https://fsepoy.github.io/sepoy-cup-2026/admin.html`
 - Data URL: `https://raw.githubusercontent.com/fsepoy/sepoy-cup-data/main/2026/fc26/winter-2026-data.json`
 - Data repo: `https://github.com/fsepoy/sepoy-cup-data`
-- GitHub PAT: **Not stored anywhere in this project.** User enters at runtime in admin panel.
+- GitHub PAT: **Not stored anywhere in this project.** User enters at runtime in admin panel. Fine-grained, `sepoy-cup-data` only, Contents read and write.
 - Node.js: v24.11.1 | gh CLI: v2.89.0 | Vite: 6.4.3 | GSAP: 3.12.7
